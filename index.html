@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Pokémon TCG Collection Scanner</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Pokémon TCG Scanner</h1>
+      <p class="subtitle">Escáner y colección de cartas</p>
+    </div>
+    <button id="installBtn" class="btn btn-secondary hidden" type="button">Instalar</button>
+  </header>
+
+  <main class="container">
+    <section class="card scanner-section">
+      <h2>1. Cámara y escaneo</h2>
+      <div class="camera-box">
+        <video id="cameraPreview" playsinline autoplay muted></video>
+        <div class="scan-frame" aria-hidden="true"></div>
+      </div>
+      <div class="actions-row">
+        <button id="startCameraBtn" class="btn btn-primary" type="button">Activar cámara</button>
+        <button id="captureCardBtn" class="btn btn-secondary" type="button" disabled>Capturar carta</button>
+      </div>
+      <p id="statusText" class="status-text">Listo para iniciar en HTTPS, localhost o Capacitor.</p>
+      <canvas id="captureCanvas" class="hidden"></canvas>
+      <img id="capturedPreview" class="captured-preview hidden" alt="Vista previa de carta capturada" />
+    </section>
+
+    <section class="card form-section">
+      <h2>2. Registrar carta en colección</h2>
+      <form id="cardForm" class="card-form">
+        <label>
+          Nombre de la carta
+          <input id="cardName" name="cardName" type="text" placeholder="Ej. Machop" required />
+        </label>
+        <div class="grid-2">
+          <label>
+            Expansión / Set
+            <input id="cardSet" name="cardSet" type="text" placeholder="Ej. Perfect Order" />
+          </label>
+          <label>
+            Número
+            <input id="cardNumber" name="cardNumber" type="text" placeholder="Ej. 045/165" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>
+            Rareza / Acabado
+            <input id="cardRarity" name="cardRarity" type="text" placeholder="Ej. Holo / Illustration" />
+          </label>
+          <label>
+            Cantidad
+            <input id="cardQuantity" name="cardQuantity" type="number" min="1" value="1" required />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar en colección</button>
+      </form>
+    </section>
+
+    <section class="card collection-section">
+      <div class="collection-header">
+        <h2>3. Mi colección (<span id="totalCardsCount">0</span>)</h2>
+        <button id="clearAllBtn" class="btn btn-danger-outline" type="button">Borrar todo</button>
+      </div>
+      <ul id="collectionList" class="collection-list"></ul>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
