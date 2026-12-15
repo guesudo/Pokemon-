@@ -208,3 +208,21 @@ if ("serviceWorker" in navigator) {
 startCameraBtn.addEventListener("click", startCamera);
 captureCardBtn.addEventListener("click", captureCard);
 renderCollection();
+async function fetchPokemonSets() {
+  try {
+    const response = await fetch(
+      'https://api.pokemontcg.io/v2/sets'
+    );
+    if (!response.ok)
+      throw new Error('Error al conectar con API');
+
+    const data = await response.json();
+    console.log('Sets cargados:', data.data);
+    return data.data;
+  } catch (error) {
+    console.error('Error al obtener los sets:', error);
+    return [];
+  }
+}
+
+fetchPokemonSets();
